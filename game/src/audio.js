@@ -121,6 +121,28 @@ export function createSounds() {
     tilt() {
       tone({ type: 'sawtooth', from: 140, to: 60, seconds: 0.4, gain: 0.6 });
     },
+    lock() {
+      tone({ type: 'square', from: 520, to: 390, seconds: 0.08, gain: 0.6 });
+      tone({ type: 'square', from: 390, to: 260, seconds: 0.1, gain: 0.6, when: 0.09 });
+    },
+    multiball() {
+      tone({ type: 'sine', from: 523, seconds: 0.09, gain: 0.7 });
+      tone({ type: 'sine', from: 659, seconds: 0.09, gain: 0.7, when: 0.09 });
+      tone({ type: 'sine', from: 784, seconds: 0.09, gain: 0.7, when: 0.18 });
+      tone({ type: 'sine', from: 1046, seconds: 0.2, gain: 0.7, when: 0.27 });
+    },
+    jackpot() {
+      tone({ type: 'triangle', from: 880, seconds: 0.1, gain: 0.8 });
+      tone({ type: 'triangle', from: 1174, seconds: 0.1, gain: 0.8, when: 0.1 });
+      tone({ type: 'triangle', from: 1568, seconds: 0.24, gain: 0.8, when: 0.2 });
+      noise({ seconds: 0.2, gain: 0.25, low: 2000, when: 0.05 });
+    },
+    wizard() {
+      tone({ type: 'sine', from: 1046, seconds: 0.12, gain: 0.6 });
+      tone({ type: 'sine', from: 1318, seconds: 0.12, gain: 0.6, when: 0.1 });
+      tone({ type: 'sine', from: 1568, seconds: 0.12, gain: 0.6, when: 0.2 });
+      tone({ type: 'sine', from: 2093, seconds: 0.3, gain: 0.6, when: 0.3 });
+    },
     gameOver() {
       tone({ type: 'sine', from: 523, seconds: 0.14, gain: 0.6 });
       tone({ type: 'sine', from: 392, seconds: 0.14, gain: 0.6, when: 0.14 });

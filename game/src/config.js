@@ -64,6 +64,29 @@ export const BUMPER = {
 
 export const SLING = { points: 50, kick: 420 };
 
+/** Multiball: lock balls by riding the Coral Ramp. Two locked, the third ride starts it. */
+export const MULTIBALL = {
+  locksToStart: 2, // locked balls held before the starting ride
+  balls: 3, // balls in play once it starts (the ridden ball + the locked ones)
+  ballSaveSeconds: 8, // fresh ball save while multiball runs
+  jackpotBase: 2500, // first jackpot of a multiball, on the ramp
+  jackpotStep: 500, // each jackpot after the first grows by this much
+};
+
+/** Wizard mode: complete the four objectives on one ball and the table goes double. */
+export const WIZARD = {
+  durationSeconds: 20, // timed mode once it starts
+  scoreFactor: 2, // scoring multiplier while it runs, on top of the NEO multiplier
+};
+
+/** Reef Bonus ladder: five visible tiers, two objective completions per tier. */
+export const REEF = {
+  tiers: 5,
+  stepsPerTier: 2,
+  tierNames: ['—', 'POLYP', 'CORAL', 'REEF', 'LAGOON', 'REEF MASTER'],
+  bonusPerTier: 1, // extra bonus units at drain per tier reached
+};
+
 export const ROLLOVER = { radius: 14, points: 250 };
 export const DROP_TARGET = { width: 30, height: 18, points: 150, bankPoints: 1000 };
 export const RAMP = { points: 500 };
@@ -87,6 +110,8 @@ export const SCORE = {
   orbit: ORBIT.points,
   outlane: 250,
   skillShot: PLUNGER.skillPoints,
+  jackpotBase: MULTIBALL.jackpotBase,
+  jackpotStep: MULTIBALL.jackpotStep,
 };
 
 export const PALETTE = {

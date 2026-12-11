@@ -4,6 +4,7 @@
 // right strip the targets and the controls. Flat shapes, glows and canvas text.
 import { BALLS, FIELD, FLIPPER, FONT, PALETTE, TABLE } from './config.js';
 import { flipperTip } from './physics.js';
+import { jackpotValue, reefTierName } from './modes.js';
 
 export const SCREEN_TITLE = 'title';
 export const SCREEN_PLAY = 'play';
@@ -100,6 +101,11 @@ export function createRenderer(canvas) {
       context.fill();
     }
     if (state.ballSave > 0) text(`BALL SAVE ${Math.ceil(state.ballSave)}s`, 44, 330, 20, PALETTE.gold);
+    // The wizard mode runs on a clock — show it while it runs.
+    if (state.modes.wizard.active) {
+      const left = Math.max(0, Math.ceil(state.modes.wizard.until - state.elapsed));
+      text(`REEF WIZARD 2X — ${left}s`, 44, 356, 20, PALETTE.gold);
+    }
     text(multLabel(state.multiplier), 44, 380, 30, state.multiplier > 1 ? PALETTE.gold : PALETTE.muted);
     text('MULTIPLIER', 120, 380, 20, PALETTE.muted);
     text(bonusLabel(state.bonus * 250), 44, 420, 22, PALETTE.muted);
@@ -139,7 +145,26 @@ export function createRenderer(canvas) {
     text('SKILL SHOT — 1000', 1090, 390, 20, PALETTE.text, 'center');
     text('BUMPERS — 100 / 250', 1090, 420, 20, PALETTE.bumper, 'center');
     text('OUTLANES — 250', 1090, 450, 20, PALETTE.muted, 'center');
+    // Multiball locks: two balls held on the ramp, the third ride starts it.
+    // Kept short on purpose: the line is centred at x=1090 and the cover shot's
+    // close-up window ends at x=963, so a longer line (the first version, left
+    // edge x=958) bled a letter sliver into the cover's right edge. "LOCKS ●○ ·
+    // RAMP" starts at x=1019 (measured with canvas measureText, same browser).
+    if (state.modes.multiball) {
+      text(`MULTIBALL — JACKPOT ${jackpotValue(state.modes).toLocaleString('en-US')}`, 1090, 478, 18, PALETTE.gold, 'center');
+    } else {
+      const dots = '●'.repeat(state.modes.locks) + '○'.repeat(2 - state.modes.locks);
+      text(`LOCKS ${dots} · RAMP`, 1090, 478, 17, PALETTE.muted, 'center');
+    }
     text('BONUS AT DRAIN × MULTIPLIER', 1090, 500, 16, PALETTE.muted, 'center');
+    // Reef Bonus ladder: five tiers, two objectives per tier.
+    text(`REEF BONUS — ${reefTierName(state.modes)}`, 1090, 530, 16, PALETTE.muted, 'center');
+    for (let i = 0; i < 5; i += 1) {
+      context.fillStyle = i < state.modes.reefTier ? PALETTE.gold : PALETTE.panelEdge;
+      context.beginPath();
+      context.arc(1010 + i * 40, 552, 8, 0, Math.PI * 2);
+      context.fill();
+    }
     if (state.tiltLeft > 0) {
       text('TILT!', 1090, 570, 40, PALETTE.danger, 'center');
       text('flippers frozen', 1090, 600, 18, PALETTE.muted, 'center');
@@ -314,6 +339,22 @@ export function createRenderer(canvas) {
       context.fill();
     }
 
+    // Extra balls during multiball: the same ball, drawn for each one in play.
+    for (const extra of state.extraBalls ?? []) {
+      context.fillStyle = PALETTE.ballShadow;
+      context.beginPath();
+      context.ellipse(extra.x + 4, extra.y + 6, extra.r * 0.9, extra.r * 0.55, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = PALETTE.ball;
+      context.beginPath();
+      context.arc(extra.x, extra.y, extra.r, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = '#9fd8e8';
+      context.beginPath();
+      context.arc(extra.x - 3, extra.y - 4, 3.5, 0, Math.PI * 2);
+      context.fill();
+    }
+
     // Transient banner.
     if (state.banner) {
       text(state.banner, 631, 130, 34, PALETTE.gold, 'center');
@@ -342,8 +383,8 @@ export function createRenderer(canvas) {
 
   const TITLE_LINES = [
     'Flippers, pop bumpers, ramps and a drain —',
-    'keep the ball alive, light NEO for x3,',
-    'knock the PEARL bank down for +1000.',
+    'lock balls on the Coral Ramp for multiball,',
+    'finish NEO, PEARL, ramp and orbit for the REEF WIZARD.',
     '',
   ];
   const PAUSED_LINES = ['The ball waits where it is.'];

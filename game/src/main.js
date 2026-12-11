@@ -11,7 +11,10 @@ import {
   EVENT_BONUS,
   EVENT_BUMPER,
   EVENT_DRAIN,
+  EVENT_JACKPOT,
   EVENT_LAUNCH,
+  EVENT_LOCK,
+  EVENT_MULTIBALL,
   EVENT_OVER,
   EVENT_RAMP,
   EVENT_ROLLOVER,
@@ -20,6 +23,7 @@ import {
   EVENT_SLING,
   EVENT_TARGET,
   EVENT_TILT,
+  EVENT_WIZARD,
 } from './world.js';
 import { ACTION_CONFIRM, ACTION_NUDGE_LEFT, ACTION_NUDGE_RIGHT, ACTION_PAUSE, createInput } from './input.js';
 import { createRenderer, SCREEN_OVER, SCREEN_PAUSED, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
@@ -131,6 +135,10 @@ function runGame() {
     if (events & EVENT_SKILL) sounds.skill();
     if (events & EVENT_TILT) sounds.tilt();
     if (events & EVENT_BONUS) sounds.skill();
+    if (events & EVENT_LOCK) sounds.lock();
+    if (events & EVENT_MULTIBALL) sounds.multiball();
+    if (events & EVENT_JACKPOT) sounds.jackpot();
+    if (events & EVENT_WIZARD) sounds.wizard();
   }
 
   function step() {

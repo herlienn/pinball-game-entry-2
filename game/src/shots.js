@@ -48,20 +48,31 @@ export function stageShot(name, world) {
   }
   if (name === 'bonus') {
     world.reset();
-    state.score = 12480;
+    state.score = 18400;
     state.multiplier = 3;
     state.bonus = 4;
     for (const target of state.table.dropTargets) target.down = true;
     for (const lane of state.table.rollovers) lane.lit = true;
+    // A multiball moment: three balls in play, the second jackpot just paid,
+    // the reef ladder at tier 4, ball save still running.
+    state.modes.multiball = true;
+    state.modes.jackpotHits = 1;
+    state.modes.reefTier = 4;
+    state.modes.locks = 0;
+    state.ballSave = 8;
+    state.extraBalls = [
+      { x: 560, y: 390, vx: 0, vy: 0, r: 11, ramp: null },
+      { x: 760, y: 330, vx: 0, vy: 0, r: 11, ramp: null },
+    ];
     state.ball.x = 700;
     state.ball.y = 500;
     state.ball.vx = -120;
     state.ball.vy = 220;
     state.serving = false;
-    state.banner = 'PEARL BANK +1000';
+    state.banner = 'JACKPOT +2,500';
     state.bannerUntil = 99999;
     state.frozen = true;
-    return { screen: SCREEN_PLAY, best: 12480 };
+    return { screen: SCREEN_PLAY, best: 18400 };
   }
   if (name === 'over') {
     world.reset();
